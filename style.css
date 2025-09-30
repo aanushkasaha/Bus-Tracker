@@ -1,0 +1,107 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --bg-color: #eaf6ea;        /* soft green like map background */
+  --text-color: #222;
+  --card-bg: rgba(255, 255, 255, 0.3);
+  --accent-color: #2e8b57;    /* sea green */
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+.dark-mode {
+  --bg-color: #0b1d2a;        /* dark navy map feel */
+  --text-color: #eaf6ea;
+  --card-bg: rgba(0, 64, 64, 0.4);
+  --accent-color: #20c997;    /* teal accent */
+}
+
+.navbar {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  color: var(--text-color);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.glass-btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, background 0.3s, color 0.3s;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--accent-color);
+}
+
+.glass-btn:hover {
+  transform: scale(1.05);
+  background: var(--accent-color);
+  color: white;
+}
+
+#map {
+  height: calc(100vh - 120px);
+  width: 100%;
+  border-top: 2px solid var(--accent-color);
+}
+
+/* Footer (Credits Bar) */
+.footer {
+  background: var(--card-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+}
